@@ -3,6 +3,8 @@ resource "azurerm_resource_group" "rg" {
   location = var.location
 }
 
+########################## VISITOR COUNTER ##########################
+
 resource "azurerm_cosmosdb_account" "db" {
   name                         = var.cosmosdb_account_name
   location                     = azurerm_resource_group.rg.location
@@ -351,6 +353,8 @@ resource "azurerm_monitor_metric_alert" "metric_3" {
   }
 }
 
+########################## RESUME SUMMARIZER ##########################
+
 resource "azurerm_virtual_network" "vnet" {
   name                = var.vnet_name
   location            = azurerm_resource_group.rg.location
@@ -382,12 +386,6 @@ resource "azurerm_subnet" "snet_pe" {
   address_prefixes     = ["10.0.2.0/24"]
 }
 
-resource "time_sleep" "wait_for_cognitive_account" {
-  depends_on = [azurerm_cognitive_account.openai]
-
-  create_duration = "30s"
-}
-
 resource "azurerm_cognitive_account" "openai" {
   name                          = var.openai_account_name
   location                      = azurerm_resource_group.rg.location
@@ -413,6 +411,12 @@ resource "azurerm_cognitive_deployment" "gpt41nano" {
     name     = "GlobalStandard"
     capacity = 10
   }
+}
+
+resource "time_sleep" "wait_for_cognitive_account" {
+  depends_on = [azurerm_cognitive_account.openai]
+
+  create_duration = "30s"
 }
 
 # Private endpoint configuration must be active only when testing or

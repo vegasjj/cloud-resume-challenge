@@ -15,6 +15,8 @@ variable "location" {
   type        = string
 }
 
+########################## VISITOR COUNTER ##########################
+
 variable "cosmosdb_account_name" {
   description = "Name of the Cosmos DB account."
   default     = "cosmos-crc-prod"
@@ -73,6 +75,8 @@ variable "slack_channel_name" {
   default     = "#counter-function-alerts"
   type        = string
 }
+
+########################## RESUME SUMMARIZER ##########################
 
 variable "openai_account_name" {
   description = "Name of the Azure OpenAI account."
