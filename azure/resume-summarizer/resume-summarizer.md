@@ -8,13 +8,14 @@ I integrated a **Resume Summarizer** feature into the existing **Cloud Resume** 
 flowchart TB
     A["Browser<br/>(resume page)"] -->|"POST /resume-summarizer/summarize<br/>subscription key in header"| B["Azure API Management<br/>(Consumption SKU)"]
     B -->|"Rate limit<br/>Payload validation<br/>CORS<br/>Method restriction<br/>Quota enforcement"| B
-    B -->|"POST /api/summarize<br/>+ function key"| C["Azure Function<br/> (auth_level=FUNCTION)"]
+    B -->|"POST /api/summarize<br/>+ function key"| C["Azure Function<br/>(auth_level=FUNCTION)"]
     C -->|"Private Endpoint<br/>(VNet integrated)"| D["Azure OpenAI<br/>deployment"]
+
     D -->|"Summary response"| C
     C -->|"JSON response"| B
     B -->|"JSON response"| A
 
-    subgraph "VNet"
+    subgraph VNet["VNet"]
         direction TB
         E["Azure Function<br/>delegated subnet"] --- F["Azure OpenAI<br/>private endpoint subnet"]
     end
